@@ -7,17 +7,22 @@ Competitive Napping, complete with a gold medal and a disqualification
 rule — and the twist lands at the end: because snoring disqualifies
 you, nobody can actually win, so the final never ends.
 
-The line is 137 characters, inside the 200-character gate.
+The line is 154 characters, inside the 200-character gate.
 Deterministic: the same single line on every run, no network, no input.
 """
 
 import os
 
-LINE = (
-    "Competitive Napping: first athlete to fall asleep wins gold, "
-    "snoring is instant disqualification \u2014 and the final is now "
-    "in its ninth day."
+# Built from parts so the joke's logic is explicit: the win condition
+# (fall asleep first) and the disqualification (snoring) cancel each
+# other out, which is exactly why the final can never end.
+SPORT = "Competitive Napping"
+RULE = (
+    "first to fall asleep wins gold, but snoring is instant "
+    "disqualification"
 )
+TWIST = "so the finalists have been awake, terrified, for nine days"
+LINE = f"{SPORT}: {RULE} \u2014 {TWIST}."
 
 
 def main() -> None:
